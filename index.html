@@ -17,7 +17,7 @@
       --theme-accent-color: #ffd700;
       --theme-accent-soft: #ffea70;
       --page-bg: radial-gradient(circle at 50% 0%, #c80000 0%, #590000 48%, #220000 100%);
-      --logo-height: 50px;
+      --logo-height: 46px;
       --surface-card: #220606;
       --surface-card-back: linear-gradient(160deg, #2a0707 0%, #120202 60%, #260808 100%);
       --text-main: #ffffff;
@@ -45,7 +45,6 @@
       scrollbar-width: thin;
     }
 
-    /* Custom theme scrollbars */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -66,7 +65,7 @@
       background: linear-gradient(180deg, var(--theme-accent-soft), var(--main-theme-color));
     }
 
-    /* ==================== Background Marquee (Horizontal / Vertical / Diagonal) ==================== */
+    /* ==================== Background Marquee ==================== */
     .bg-marquee-layer {
       position: fixed;
       inset: 0;
@@ -150,34 +149,43 @@
       100% { transform: translate3d(0, 0, 0); }
     }
 
-    /* ==================== Foreground Shell ==================== */
+    /* ==================== Foreground Shell & Sticky Top Bar ==================== */
     .app-shell {
       position: relative;
       z-index: 5;
       width: 100%;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 12px 12px 20px;
-      overflow-x: hidden;
+      padding: 10px 12px 20px;
+      overflow-x: clip;
+    }
+
+    .sticky-top-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding-top: 2px;
+      padding-bottom: 6px;
+      background: linear-gradient(180deg, rgba(18, 2, 2, 0.92) 78%, rgba(18, 2, 2, 0) 100%);
+      backdrop-filter: blur(8px);
     }
 
     .top-header {
       background: linear-gradient(90deg, var(--theme-dark-tone), var(--main-theme-color), var(--theme-dark-tone));
       border: 1px solid rgba(255, 215, 0, 0.48);
       border-radius: 16px;
-      padding: 10px 14px;
+      padding: 9px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(8px);
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
 
     .brand-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
       user-select: none;
       min-width: 0;
@@ -186,7 +194,7 @@
     .brand-logo-img {
       height: var(--logo-height);
       width: auto;
-      max-width: 260px;
+      max-width: 190px;
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
@@ -197,23 +205,25 @@
       font-family: 'Chakra Petch', 'Kanit', sans-serif;
       font-weight: 700;
       font-style: italic;
-      font-size: clamp(1.65rem, 6vw, 2.75rem);
+      font-size: clamp(1.35rem, 5vw, 2.5rem);
       line-height: 1;
       letter-spacing: 0.04em;
       color: #ffffff;
       text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 215, 0, 0.35);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .clock-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(18, 3, 3, 0.88);
-      border: 1px solid rgba(255, 215, 0, 0.42);
+      gap: 6px;
+      background: rgba(18, 3, 3, 0.92);
+      border: 1px solid rgba(255, 215, 0, 0.45);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: clamp(0.75rem, 2.8vw, 0.92rem);
+      padding: 5px 10px;
+      font-size: clamp(0.7rem, 2.7vw, 0.9rem);
       font-weight: 700;
       color: var(--theme-accent-color);
       white-space: nowrap;
@@ -221,12 +231,12 @@
     }
 
     .notice-bar {
-      margin-top: 10px;
+      margin-top: 7px;
       background: linear-gradient(90deg, var(--theme-accent-color), var(--theme-accent-soft), var(--theme-accent-color));
       color: #1d0303;
       border-radius: 10px;
-      padding: 7px 12px;
-      font-size: clamp(0.78rem, 3vw, 0.94rem);
+      padding: 6px 12px;
+      font-size: clamp(0.74rem, 2.8vw, 0.92rem);
       font-weight: 700;
       overflow: hidden;
       white-space: nowrap;
@@ -246,11 +256,11 @@
 
     /* ==================== Daily Bonus Time Table ==================== */
     .bonus-section {
-      margin-top: 14px;
-      background: rgba(20, 4, 4, 0.9);
+      margin-top: 10px;
+      background: rgba(20, 4, 4, 0.92);
       border: 1.5px solid rgba(255, 215, 0, 0.55);
       border-radius: 18px;
-      padding: 14px;
+      padding: 13px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
       overflow: hidden;
     }
@@ -260,7 +270,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
@@ -275,8 +285,8 @@
       background: linear-gradient(135deg, var(--theme-accent-color), #ff9d00);
       color: #1c0202;
       font-weight: 900;
-      font-size: clamp(1rem, 4vw, 1.45rem);
-      padding: 4px 14px;
+      font-size: clamp(0.95rem, 3.8vw, 1.4rem);
+      padding: 4px 12px;
       border-radius: 10px;
       box-shadow: 0 4px 14px rgba(255, 215, 0, 0.35);
       line-height: 1.2;
@@ -288,16 +298,36 @@
       border: 1px solid rgba(255, 215, 0, 0.65);
       font-weight: 900;
       font-style: italic;
-      font-size: clamp(1rem, 4vw, 1.45rem);
-      padding: 4px 14px;
+      font-size: clamp(0.95rem, 3.8vw, 1.4rem);
+      padding: 4px 12px;
       border-radius: 10px;
       line-height: 1.2;
     }
 
+    .bonus-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .bonus-sub {
-      font-size: clamp(0.78rem, 2.9vw, 0.92rem);
+      font-size: clamp(0.74rem, 2.7vw, 0.9rem);
       color: var(--text-muted);
       font-weight: 600;
+    }
+
+    .scroll-mode-toggle-btn {
+      background: rgba(255, 215, 0, 0.14);
+      color: var(--theme-accent-soft);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .slots-4-grid {
@@ -307,8 +337,55 @@
       align-items: center;
     }
 
-    @media (max-width: 900px) {
-      .slots-4-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* Mobile horizontal swipe mode (default on mobile) */
+    @media (max-width: 767px) {
+      .slots-4-grid.mode-swipe {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        gap: 12px;
+        padding: 8px 6vw 10px;
+        scrollbar-width: none;
+      }
+
+      .slots-4-grid.mode-swipe::-webkit-scrollbar {
+        display: none;
+      }
+
+      .slots-4-grid.mode-swipe .time-slot-card {
+        flex: 0 0 84vw;
+        max-width: 84vw;
+        scroll-snap-align: center;
+        padding: 12px;
+      }
+
+      .slots-4-grid.mode-swipe .time-slot-head {
+        font-size: 0.95rem;
+      }
+
+      .slots-4-grid.mode-swipe .mini-game-name {
+        font-size: 0.84rem;
+      }
+
+      .slots-4-grid.mode-swipe .mini-rate-row {
+        font-size: 0.92rem;
+      }
+
+      /* Mobile static mode (no horizontal scroll) */
+      .slots-4-grid.mode-static {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .slots-4-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .time-slot-card {
@@ -326,7 +403,7 @@
     .time-slot-card:not(.is-current) {
       filter: grayscale(100%) brightness(0.74);
       opacity: 0.78;
-      transform: scale(0.955);
+      transform: scale(0.96);
     }
 
     .time-slot-card.is-current {
@@ -343,21 +420,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      font-size: clamp(0.78rem, 2.8vw, 0.92rem);
+      font-size: clamp(0.76rem, 2.7vw, 0.92rem);
       font-weight: 800;
       color: var(--theme-accent-color);
       padding-bottom: 6px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      min-width: 0;
     }
 
     .live-now-badge {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       background: linear-gradient(90deg, var(--theme-accent-color), #ffae00);
       color: #1c0202;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       font-weight: 900;
       white-space: nowrap;
+      flex-shrink: 0;
       box-shadow: 0 0 10px rgba(255, 215, 0, 0.55);
     }
 
@@ -525,8 +604,7 @@
     }
 
     @media (max-width: 1100px) { .games-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    @media (max-width: 720px) { .games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; } }
-    @media (max-width: 400px) { .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+    @media (max-width: 720px) { .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 
     .flip-card {
       perspective: 1000px;
@@ -537,7 +615,7 @@
     .flip-card-inner {
       position: relative;
       width: 100%;
-      aspect-ratio: 3 / 4.25;
+      aspect-ratio: 3 / 4.35;
       transform-style: preserve-3d;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -619,13 +697,13 @@
     }
 
     .card-game-title {
-      font-size: clamp(0.74rem, 2.7vw, 0.92rem);
+      font-size: clamp(0.78rem, 3vw, 0.94rem);
       font-weight: 800;
       color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     .card-rtp-row {
@@ -637,7 +715,7 @@
 
     .card-rtp-num {
       font-family: 'Chakra Petch', 'Kanit', sans-serif;
-      font-size: clamp(0.86rem, 3vw, 1.06rem);
+      font-size: clamp(0.9rem, 3.3vw, 1.08rem);
       font-weight: 700;
       color: var(--theme-accent-color);
       line-height: 1;
@@ -660,86 +738,117 @@
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Card Back: Strictly contained inside card frame without clipping or overflow */
     .flip-card-back {
       transform: rotateY(180deg);
       background: var(--surface-card-back);
-      padding: 10px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
     }
 
     .back-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 4px;
+      gap: 5px;
       border-bottom: 1px solid rgba(255, 215, 0, 0.28);
-      padding-bottom: 5px;
+      padding-bottom: 4px;
+      min-width: 0;
+      flex-shrink: 0;
     }
 
     .back-pill {
       background: var(--theme-accent-color);
       color: #1a0202;
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       font-weight: 900;
-      padding: 2px 8px;
+      padding: 2px 6px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.1;
     }
 
     .back-game-name {
-      font-size: clamp(0.75rem, 2.7vw, 0.92rem);
+      font-size: clamp(0.72rem, 2.7vw, 0.88rem);
       font-weight: 800;
       color: var(--theme-accent-soft);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+      line-height: 1.2;
     }
 
     .back-stats-list {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       flex: 1;
       justify-content: center;
+      min-height: 0;
     }
 
     .back-stat-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 215, 0, 0.18);
-      border-radius: 8px;
-      padding: 5px 7px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.22);
+      border-radius: 7px;
+      padding: 4px 7px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 4px;
-      font-size: clamp(0.66rem, 2.3vw, 0.78rem);
+      font-size: clamp(0.64rem, 2.3vw, 0.76rem);
+      line-height: 1.2;
+      min-width: 0;
     }
 
-    .back-stat-label { color: var(--text-muted); white-space: nowrap; }
+    .back-stat-label {
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
     .back-stat-val {
       font-weight: 800;
       color: #ffffff;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      justify-content: flex-end;
+      gap: 2px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      text-align: right;
+    }
+
+    .back-stat-val .trend-chevron {
+      width: 13px;
+      height: 14px;
+    }
+
+    .back-stat-val .trend-chevron svg {
+      width: 12px;
+      height: 13px;
     }
 
     .back-footer-note {
       text-align: center;
-      font-size: 0.66rem;
+      font-size: clamp(0.6rem, 2.2vw, 0.7rem);
+      line-height: 1.25;
       color: var(--theme-accent-color);
-      opacity: 0.9;
+      opacity: 0.95;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      flex-shrink: 0;
+      padding-top: 1px;
     }
 
-    /* Editable Bottom Footer Bar */
     .site-footer-bar {
       position: relative;
       z-index: 5;
@@ -904,7 +1013,6 @@
       flex-wrap: wrap;
     }
 
-    /* Quick Theme Presets Grid */
     .preset-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -957,7 +1065,6 @@
       border: 1px solid rgba(255, 255, 255, 0.55);
     }
 
-    /* Baseline Lock Box */
     .baseline-guard-box {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 215, 0, 0.35);
@@ -1012,7 +1119,6 @@
       white-space: nowrap;
     }
 
-    /* Random order toggle switch (no extra shuffle button) */
     .random-switch-wrap {
       display: inline-flex;
       align-items: center;
@@ -1063,7 +1169,6 @@
       overflow-x: hidden;
     }
 
-    /* Smooth drag animations while keeping text inputs selectable */
     .game-manage-item {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 215, 0, 0.24);
@@ -1174,21 +1279,23 @@
   <div class="bg-marquee-layer mode-diagonal" id="bgMarqueeLayer" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <header class="top-header">
-      <div class="brand-trigger" id="brandLogoTrigger" title="FARAWAY">
-        <img id="headerLogoImg" class="brand-logo-img" alt="Logo" style="display: none;" />
-        <span id="headerLogoText" class="brand-logo-text">FARAWAY</span>
-      </div>
-      <div class="clock-pill">
-        <span id="currentDayPill">วันอาทิตย์</span>
-        <span>•</span>
-        <span id="currentClockPill">12:00:00</span>
-      </div>
-    </header>
+    <div class="sticky-top-wrapper">
+      <header class="top-header">
+        <div class="brand-trigger" id="brandLogoTrigger" title="FARAWAY">
+          <img id="headerLogoImg" class="brand-logo-img" alt="Logo" style="display: none;" />
+          <span id="headerLogoText" class="brand-logo-text">FARAWAY</span>
+        </div>
+        <div class="clock-pill">
+          <span id="currentDayPill">วันอาทิตย์</span>
+          <span>•</span>
+          <span id="currentClockPill">12:00:00</span>
+        </div>
+      </header>
 
-    <div class="notice-bar">
-      <div class="notice-marquee" id="noticeTickerText">
-        ตารางโบนัสไทม์ประจำวันและอัตราชนะสูตร แตะที่การ์ดเกมเพื่อพลิกดูสถิติโบนัส
+      <div class="notice-bar">
+        <div class="notice-marquee" id="noticeTickerText">
+          ตารางโบนัสไทม์ประจำวันและอัตราชนะสูตร แตะที่การ์ดเกมเพื่อพลิกดูสถิติโบนัส
+        </div>
       </div>
     </div>
 
@@ -1198,9 +1305,12 @@
           <span class="day-badge" id="dailyBonusDayTitle">ตารางแตกประจำวันอาทิตย์</span>
           <span class="x10-badge" id="x10LabelText">อัตราแตก x10</span>
         </div>
-        <span class="bonus-sub" id="bonusScheduleNote">ช่วงเวลาโบนัส 4 รอบต่อวัน</span>
+        <div class="bonus-controls-right">
+          <span class="bonus-sub" id="bonusScheduleNote">ช่วงเวลาโบนัส 4 รอบต่อวัน</span>
+          <button type="button" class="scroll-mode-toggle-btn" id="toggleBonusScrollModeBtn">โหมด: เลื่อนซ้าย-ขวา</button>
+        </div>
       </div>
-      <div class="slots-4-grid" id="bonusFourGrid"></div>
+      <div class="slots-4-grid mode-swipe" id="bonusFourGrid"></div>
     </section>
 
     <section class="catalog-section">
@@ -1247,14 +1357,12 @@
       </div>
 
       <div class="admin-body" id="adminBody">
-        <!-- Tab 1: Brand, Logo, Quick Theme Presets, Theme Colors, Page Background & Baseline Guard -->
         <div class="admin-pane active" id="tab-theme">
           <div class="pane-header-row">
             <strong style="color: var(--theme-accent-soft);">ตั้งค่าชื่อแบรนด์ โลโก้ สีธีม พื้นหลังหน้าเว็บ และระบบกันบันทึกทับค่าเดิม</strong>
             <button type="button" class="btn-secondary" id="resetTabThemeBtn">รีเซ็ตหมวดนี้</button>
           </div>
 
-          <!-- Protected Baseline Guard Box -->
           <div class="baseline-guard-box">
             <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0;">
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -1275,7 +1383,6 @@
             </div>
           </div>
 
-          <!-- One-Click Theme Presets from the 3 Reference Images -->
           <div class="field-group">
             <label>ธีมสีด่วนจาก 3 รูปตัวอย่าง (คลิกเดียวเปลี่ยนสีธีมและพื้นหลังทันที)</label>
             <div class="preset-grid" id="themePresetGrid">
@@ -1325,7 +1432,7 @@
           <div class="field-group">
             <label>ขนาดความสูงรูปโลโก้ (px)</label>
             <div class="color-row">
-              <input type="range" id="cfgLogoHeightRange" min="24" max="140" value="50" style="flex: 1; max-width: 240px;" />
+              <input type="range" id="cfgLogoHeightRange" min="24" max="140" value="46" style="flex: 1; max-width: 240px;" />
               <input type="number" class="field-input" id="cfgLogoHeightNum" min="24" max="140" style="max-width: 90px;" />
             </div>
           </div>
@@ -1354,7 +1461,6 @@
           </div>
         </div>
 
-        <!-- Tab 2: Games & Shuffle Switch -->
         <div class="admin-pane" id="tab-games">
           <div class="pane-header-row">
             <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
@@ -1370,7 +1476,6 @@
           <div class="game-manage-list" id="adminGamesList"></div>
         </div>
 
-        <!-- Tab 3: Card & Background Marquee -->
         <div class="admin-pane" id="tab-card-bg">
           <div class="pane-header-row">
             <strong style="color: var(--theme-accent-soft);">ตั้งค่าการ์ดและตัวหนังสือวิ่ง</strong>
@@ -1408,7 +1513,6 @@
           </div>
         </div>
 
-        <!-- Tab 4: All Texts -->
         <div class="admin-pane" id="tab-texts">
           <div class="pane-header-row">
             <strong style="color: var(--theme-accent-soft);">ตั้งค่าข้อความทั้งหมด</strong>
@@ -1443,7 +1547,7 @@
     </div>
   </div>
 
-  <!-- Firebase Realtime Database Module (4 sites: site_1 .. site_4 and beyond) -->
+  <!-- Firebase Realtime Database Module -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getDatabase, ref, set, onValue, get } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
@@ -1505,7 +1609,7 @@
       const urlParams = new URLSearchParams(window.location.search);
       const rawSite = (urlParams.get("site") || window.ACTIVE_SITE_ID || "site_1").trim();
       const ACTIVE_SITE = /^[a-zA-Z0-9_-]{1,32}$/.test(rawSite) ? rawSite : "site_1";
-      const STORAGE_KEY = `faraway_rtp_bonus_v10_${ACTIVE_SITE}`;
+      const STORAGE_KEY = `faraway_rtp_bonus_v12_${ACTIVE_SITE}`;
       const ADMIN_PIN = "1234";
       const THAI_DAYS = ["วันอาทิตย์", "วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์", "วันเสาร์"];
       const TIME_WINDOWS = ["06:00 - 12:00", "12:00 - 18:00", "18:00 - 00:00", "00:00 - 06:00"];
@@ -1513,7 +1617,6 @@
       const adminSiteBadge = document.getElementById("adminSiteBadge");
       if (adminSiteBadge) adminSiteBadge.textContent = ACTIVE_SITE;
 
-      /* Three reference theme presets from the user's sample images */
       const THEME_PRESETS = {
         "green-maqi": {
           mainThemeColor: "#16a34a",
@@ -1570,13 +1673,14 @@
         pageTitle: "FARAWAY - Daily Bonus Time & Live Win Rate",
         logoUrl: "",
         faviconUrl: "",
-        logoHeight: 50,
+        logoHeight: 46,
         mainThemeColor: "#c80000",
         themeAccentColor: "#ffd700",
         pageBgPickerColor: "#590000",
         pageBackground: "radial-gradient(circle at 50% 0%, #c80000 0%, #590000 48%, #220000 100%)",
         activePreset: "custom",
         randomMode: false,
+        mobileSwipeBonus: true,
         bgWord: "FARAWAY VIP SLOT BONUS",
         bgMode: "diagonal",
         bgOpacity: 0.055,
@@ -1642,6 +1746,7 @@
           pageBackground: String(merged.pageBackground || "").trim() || base.pageBackground,
           activePreset: String(merged.activePreset || "custom"),
           randomMode: Boolean(merged.randomMode),
+          mobileSwipeBonus: typeof merged.mobileSwipeBonus === "boolean" ? merged.mobileSwipeBonus : true,
           bgWord: String(merged.bgWord || "").trim() || base.bgWord,
           bgMode: ["diagonal", "horizontal", "vertical"].includes(merged.bgMode) ? merged.bgMode : base.bgMode,
           bgOpacity: Number.isFinite(Number(merged.bgOpacity))
@@ -1704,7 +1809,7 @@
       let logoTapCount = 0;
       let logoTapTimer = null;
       let dragSourceIndex = null;
-      let pendingPinPurpose = "admin"; // "admin" | "unlockBaseline"
+      let pendingPinPurpose = "admin";
       let lastCloudUpdatedAt = 0;
 
       function extractCurrentConfigOnly() {
@@ -1720,6 +1825,7 @@
           pageBackground: state.pageBackground,
           activePreset: state.activePreset,
           randomMode: state.randomMode,
+          mobileSwipeBonus: state.mobileSwipeBonus,
           bgWord: state.bgWord,
           bgMode: state.bgMode,
           bgOpacity: state.bgOpacity,
@@ -1898,6 +2004,11 @@
         document.getElementById("noticeTickerText").textContent = state.noticeText;
         document.getElementById("siteFooterText").textContent = state.footerText;
 
+        const modeBtn = document.getElementById("toggleBonusScrollModeBtn");
+        if (modeBtn) {
+          modeBtn.textContent = state.mobileSwipeBonus ? "โหมด: เลื่อนซ้าย-ขวา" : "โหมด: แสดงนิ่งไม่เลื่อน";
+        }
+
         const marqueeLayer = document.getElementById("bgMarqueeLayer");
         const mode = state.bgMode || "diagonal";
         marqueeLayer.className = `bg-marquee-layer mode-${mode}`;
@@ -1927,11 +2038,22 @@
         return 3;
       }
 
+      function centerCurrentSlotOnMobile(container, currentSlot) {
+        if (!container || window.innerWidth >= 768 || !state.mobileSwipeBonus) return;
+        const targetCard = container.querySelector(`.time-slot-card[data-slot-idx="${currentSlot}"]`);
+        if (!targetCard) return;
+        const targetLeft = targetCard.offsetLeft - (container.clientWidth - targetCard.clientWidth) / 2;
+        container.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+      }
+
       function renderBonusGrid() {
         const container = document.getElementById("bonusFourGrid");
         const activeGames = state.games.filter((g) => g.enabled);
         const currentSlot = getCurrentSlotIndex();
         const dayOffset = new Date().getDay();
+
+        container.classList.toggle("mode-swipe", Boolean(state.mobileSwipeBonus));
+        container.classList.toggle("mode-static", !state.mobileSwipeBonus);
 
         container.innerHTML = TIME_WINDOWS.map((win, slotIdx) => {
           const pool = activeGames.length >= 2 ? activeGames : state.games;
@@ -1940,7 +2062,7 @@
           const isNow = slotIdx === currentSlot;
 
           return `
-            <div class="time-slot-card ${isNow ? "is-current" : ""}">
+            <div class="time-slot-card ${isNow ? "is-current" : ""}" data-slot-idx="${slotIdx}">
               <div class="time-slot-head">
                 <span>${win}</span>
                 ${isNow ? `<span class="live-now-badge">ช่วงเวลาโบนัสตอนนี้</span>` : ""}
@@ -1976,7 +2098,25 @@
             }
           });
         });
+
+        requestAnimationFrame(() => centerCurrentSlotOnMobile(container, currentSlot));
       }
+
+      document.getElementById("toggleBonusScrollModeBtn").addEventListener("click", () => {
+        state.mobileSwipeBonus = !state.mobileSwipeBonus;
+        persistToStorage(
+          state.mobileSwipeBonus
+            ? "เปิดโหมดเลื่อนซ้าย-ขวาและจัดโบนัสตอนนี้ตรงกลาง"
+            : "เปลี่ยนเป็นโหมดแสดงนิ่งไม่เลื่อนบนมือถือ",
+          true,
+          false
+        );
+      });
+
+      window.addEventListener("resize", () => {
+        const container = document.getElementById("bonusFourGrid");
+        centerCurrentSlotOnMobile(container, getCurrentSlotIndex());
+      });
 
       function renderGamesGrid() {
         const grid = document.getElementById("gamesGrid");
@@ -2021,7 +2161,7 @@
                       <span class="back-stat-val" data-back-rate="${game.id}">${game.rate}% ${getChevronSvg(game.up)}</span>
                     </div>
                     <div class="back-stat-box">
-                      <span class="back-stat-label">ตัวคูณสูงสุด</span>
+                      <span class="back-stat-label">ตัวคูณ</span>
                       <span class="back-stat-val" style="color: var(--theme-accent-color);">${escapeHtml(game.maxMult)}</span>
                     </div>
                     <div class="back-stat-box">
@@ -2029,7 +2169,7 @@
                       <span class="back-stat-val">${escapeHtml(game.window)}</span>
                     </div>
                     <div class="back-stat-box">
-                      <span class="back-stat-label">ยูสเซอร์วันนี้</span>
+                      <span class="back-stat-label">ยูสเซอร์</span>
                       <span class="back-stat-val" style="color: #4ade80;">${Number(game.winners).toLocaleString()} คน</span>
                     </div>
                   </div>
